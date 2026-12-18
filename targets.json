@@ -1,0 +1,2780 @@
+{
+  "schemaVersion": 2,
+  "updated": "2026-12-18",
+  "note": "priority 1 = core student-critical (Quick scan), 2 = commonly needed, 3 = extended coverage. Hostnames only: no scheme, no path, no port. Add hosts via PR.",
+  "categories": [
+    {
+      "id": "infra",
+      "name": "Connectivity Baseline",
+      "hosts": [
+        {
+          "host": "netcheck-canary-should-not-resolve.invalid",
+          "priority": 1,
+          "note": "CANARY — must read BLOCKED. If this says OK, a captive portal or proxy is answering everything and the whole scan is meaningless."
+        },
+        {
+          "host": "www.google.com",
+          "priority": 1,
+          "note": "if this fails, the connection itself is down"
+        },
+        {
+          "host": "google.com",
+          "priority": 1
+        },
+        {
+          "host": "doubleclick.net",
+          "priority": 1,
+          "note": "ADBLOCK CANARY — reachable on a clean line. BLOCKED here while google.com is OK means your adblocker is filtering, not the campus."
+        },
+        {
+          "host": "google-analytics.com",
+          "priority": 1,
+          "note": "ADBLOCK CANARY — second opinion alongside doubleclick.net."
+        },
+        {
+          "host": "www.cloudflare.com",
+          "priority": 1
+        },
+        {
+          "host": "example.com",
+          "priority": 2
+        },
+        {
+          "host": "captive.apple.com",
+          "priority": 2,
+          "note": "Apple captive-portal probe"
+        },
+        {
+          "host": "connectivitycheck.gstatic.com",
+          "priority": 2,
+          "note": "Android captive-portal probe"
+        },
+        {
+          "host": "www.msftconnecttest.com",
+          "priority": 2,
+          "note": "Windows captive-portal probe"
+        },
+        {
+          "host": "detectportal.firefox.com",
+          "priority": 3,
+          "note": "Firefox captive-portal probe"
+        },
+        {
+          "host": "neverssl.com",
+          "priority": 3,
+          "note": "plain-HTTP portal test page"
+        },
+        {
+          "host": "time.cloudflare.com",
+          "priority": 3
+        },
+        {
+          "host": "pool.ntp.org",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI & Research",
+      "hosts": [
+        {
+          "host": "claude.ai",
+          "priority": 1,
+          "note": "Anthropic Claude"
+        },
+        {
+          "host": "chatgpt.com",
+          "priority": 1,
+          "note": "OpenAI ChatGPT"
+        },
+        {
+          "host": "gemini.google.com",
+          "priority": 1,
+          "note": "Google Gemini"
+        },
+        {
+          "host": "perplexity.ai",
+          "priority": 1
+        },
+        {
+          "host": "huggingface.co",
+          "priority": 1,
+          "note": "models and datasets"
+        },
+        {
+          "host": "colab.research.google.com",
+          "priority": 1,
+          "note": "free GPU notebooks"
+        },
+        {
+          "host": "kaggle.com",
+          "priority": 1,
+          "note": "datasets and competitions"
+        },
+        {
+          "host": "api.anthropic.com",
+          "priority": 2,
+          "note": "API endpoint"
+        },
+        {
+          "host": "api.openai.com",
+          "priority": 2,
+          "note": "API endpoint"
+        },
+        {
+          "host": "console.anthropic.com",
+          "priority": 3
+        },
+        {
+          "host": "platform.openai.com",
+          "priority": 3
+        },
+        {
+          "host": "aistudio.google.com",
+          "priority": 2,
+          "note": "Google AI Studio"
+        },
+        {
+          "host": "notebooklm.google.com",
+          "priority": 2
+        },
+        {
+          "host": "copilot.microsoft.com",
+          "priority": 2
+        },
+        {
+          "host": "api.githubcopilot.com",
+          "priority": 3,
+          "note": "Copilot completion endpoint"
+        },
+        {
+          "host": "grok.com",
+          "priority": 2
+        },
+        {
+          "host": "x.ai",
+          "priority": 3
+        },
+        {
+          "host": "chat.deepseek.com",
+          "priority": 2
+        },
+        {
+          "host": "cursor.com",
+          "priority": 2,
+          "note": "AI code editor"
+        },
+        {
+          "host": "windsurf.com",
+          "priority": 3
+        },
+        {
+          "host": "codeium.com",
+          "priority": 3
+        },
+        {
+          "host": "tabnine.com",
+          "priority": 3
+        },
+        {
+          "host": "ollama.com",
+          "priority": 3,
+          "note": "local model runner"
+        },
+        {
+          "host": "lmstudio.ai",
+          "priority": 3
+        },
+        {
+          "host": "openrouter.ai",
+          "priority": 3
+        },
+        {
+          "host": "together.ai",
+          "priority": 3
+        },
+        {
+          "host": "groq.com",
+          "priority": 3
+        },
+        {
+          "host": "fireworks.ai",
+          "priority": 3
+        },
+        {
+          "host": "replicate.com",
+          "priority": 3
+        },
+        {
+          "host": "mistral.ai",
+          "priority": 3
+        },
+        {
+          "host": "cohere.com",
+          "priority": 3
+        },
+        {
+          "host": "poe.com",
+          "priority": 3
+        },
+        {
+          "host": "phind.com",
+          "priority": 3
+        },
+        {
+          "host": "you.com",
+          "priority": 3
+        },
+        {
+          "host": "civitai.com",
+          "priority": 3
+        },
+        {
+          "host": "midjourney.com",
+          "priority": 3
+        },
+        {
+          "host": "elevenlabs.io",
+          "priority": 3
+        },
+        {
+          "host": "runwayml.com",
+          "priority": 3
+        },
+        {
+          "host": "suno.com",
+          "priority": 3
+        },
+        {
+          "host": "cdn-lfs.huggingface.co",
+          "priority": 3,
+          "note": "model weight downloads"
+        },
+        {
+          "host": "cdn-lfs-us-1.hf.co",
+          "priority": 3
+        },
+        {
+          "host": "datasets-server.huggingface.co",
+          "priority": 3
+        },
+        {
+          "host": "wandb.ai",
+          "priority": 3,
+          "note": "experiment tracking"
+        },
+        {
+          "host": "elicit.com",
+          "priority": 3,
+          "note": "AI literature search"
+        },
+        {
+          "host": "consensus.app",
+          "priority": 3,
+          "note": "AI literature search"
+        },
+        {
+          "host": "scite.ai",
+          "priority": 3
+        },
+        {
+          "host": "semanticscholar.org",
+          "priority": 2
+        },
+        {
+          "host": "connectedpapers.com",
+          "priority": 3
+        },
+        {
+          "host": "researchrabbit.ai",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "name": "Dev & Competitive Programming",
+      "hosts": [
+        {
+          "host": "github.com",
+          "priority": 1
+        },
+        {
+          "host": "raw.githubusercontent.com",
+          "priority": 1,
+          "note": "clone and raw-fetch path"
+        },
+        {
+          "host": "stackoverflow.com",
+          "priority": 1
+        },
+        {
+          "host": "geeksforgeeks.org",
+          "priority": 1
+        },
+        {
+          "host": "leetcode.com",
+          "priority": 1
+        },
+        {
+          "host": "codeforces.com",
+          "priority": 1
+        },
+        {
+          "host": "codeload.github.com",
+          "priority": 2,
+          "note": "zip and tarball downloads"
+        },
+        {
+          "host": "objects.githubusercontent.com",
+          "priority": 2,
+          "note": "release asset downloads"
+        },
+        {
+          "host": "api.github.com",
+          "priority": 2
+        },
+        {
+          "host": "gist.github.com",
+          "priority": 3
+        },
+        {
+          "host": "github.io",
+          "priority": 3,
+          "note": "GitHub Pages"
+        },
+        {
+          "host": "gitlab.com",
+          "priority": 2
+        },
+        {
+          "host": "bitbucket.org",
+          "priority": 3
+        },
+        {
+          "host": "codeberg.org",
+          "priority": 3
+        },
+        {
+          "host": "sourceforge.net",
+          "priority": 3
+        },
+        {
+          "host": "git-scm.com",
+          "priority": 3
+        },
+        {
+          "host": "codechef.com",
+          "priority": 2
+        },
+        {
+          "host": "atcoder.jp",
+          "priority": 2
+        },
+        {
+          "host": "hackerrank.com",
+          "priority": 2
+        },
+        {
+          "host": "hackerearth.com",
+          "priority": 3
+        },
+        {
+          "host": "topcoder.com",
+          "priority": 3
+        },
+        {
+          "host": "spoj.com",
+          "priority": 3
+        },
+        {
+          "host": "cses.fi",
+          "priority": 3,
+          "note": "problem set"
+        },
+        {
+          "host": "usaco.org",
+          "priority": 3
+        },
+        {
+          "host": "codewars.com",
+          "priority": 3
+        },
+        {
+          "host": "exercism.org",
+          "priority": 3
+        },
+        {
+          "host": "projecteuler.net",
+          "priority": 3
+        },
+        {
+          "host": "adventofcode.com",
+          "priority": 3
+        },
+        {
+          "host": "oeis.org",
+          "priority": 3
+        },
+        {
+          "host": "interviewbit.com",
+          "priority": 3
+        },
+        {
+          "host": "neetcode.io",
+          "priority": 3
+        },
+        {
+          "host": "stackexchange.com",
+          "priority": 3
+        },
+        {
+          "host": "superuser.com",
+          "priority": 3
+        },
+        {
+          "host": "serverfault.com",
+          "priority": 3
+        },
+        {
+          "host": "askubuntu.com",
+          "priority": 3
+        },
+        {
+          "host": "developer.mozilla.org",
+          "priority": 2
+        },
+        {
+          "host": "devdocs.io",
+          "priority": 3
+        },
+        {
+          "host": "roadmap.sh",
+          "priority": 3
+        },
+        {
+          "host": "devhints.io",
+          "priority": 3
+        },
+        {
+          "host": "explainshell.com",
+          "priority": 3
+        },
+        {
+          "host": "regex101.com",
+          "priority": 3
+        },
+        {
+          "host": "replit.com",
+          "priority": 3
+        },
+        {
+          "host": "codesandbox.io",
+          "priority": 3
+        },
+        {
+          "host": "stackblitz.com",
+          "priority": 3
+        },
+        {
+          "host": "codepen.io",
+          "priority": 3
+        },
+        {
+          "host": "jsfiddle.net",
+          "priority": 3
+        },
+        {
+          "host": "glitch.com",
+          "priority": 3
+        },
+        {
+          "host": "vercel.com",
+          "priority": 2
+        },
+        {
+          "host": "netlify.com",
+          "priority": 3
+        },
+        {
+          "host": "render.com",
+          "priority": 3
+        },
+        {
+          "host": "railway.app",
+          "priority": 3
+        },
+        {
+          "host": "fly.io",
+          "priority": 3
+        },
+        {
+          "host": "heroku.com",
+          "priority": 3
+        },
+        {
+          "host": "supabase.com",
+          "priority": 3
+        },
+        {
+          "host": "firebase.google.com",
+          "priority": 2
+        },
+        {
+          "host": "planetscale.com",
+          "priority": 3
+        },
+        {
+          "host": "neon.tech",
+          "priority": 3
+        },
+        {
+          "host": "overleaf.com",
+          "priority": 2,
+          "note": "LaTeX reports and theses"
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "name": "Package Registries & CDNs",
+      "hosts": [
+        {
+          "host": "pypi.org",
+          "priority": 1
+        },
+        {
+          "host": "files.pythonhosted.org",
+          "priority": 1,
+          "note": "the host pip actually downloads from"
+        },
+        {
+          "host": "registry.npmjs.org",
+          "priority": 1
+        },
+        {
+          "host": "hub.docker.com",
+          "priority": 1
+        },
+        {
+          "host": "npmjs.com",
+          "priority": 2
+        },
+        {
+          "host": "registry-1.docker.io",
+          "priority": 2,
+          "note": "the host docker pull uses"
+        },
+        {
+          "host": "auth.docker.io",
+          "priority": 3
+        },
+        {
+          "host": "production.cloudflare.docker.com",
+          "priority": 3
+        },
+        {
+          "host": "ghcr.io",
+          "priority": 3,
+          "note": "GitHub container registry"
+        },
+        {
+          "host": "quay.io",
+          "priority": 3
+        },
+        {
+          "host": "repo.anaconda.com",
+          "priority": 2
+        },
+        {
+          "host": "anaconda.org",
+          "priority": 3
+        },
+        {
+          "host": "conda.anaconda.org",
+          "priority": 3
+        },
+        {
+          "host": "conda-forge.org",
+          "priority": 3
+        },
+        {
+          "host": "crates.io",
+          "priority": 3
+        },
+        {
+          "host": "static.crates.io",
+          "priority": 3
+        },
+        {
+          "host": "repo1.maven.org",
+          "priority": 3
+        },
+        {
+          "host": "repo.maven.apache.org",
+          "priority": 3
+        },
+        {
+          "host": "proxy.golang.org",
+          "priority": 3
+        },
+        {
+          "host": "sum.golang.org",
+          "priority": 3
+        },
+        {
+          "host": "rubygems.org",
+          "priority": 3
+        },
+        {
+          "host": "packagist.org",
+          "priority": 3
+        },
+        {
+          "host": "nuget.org",
+          "priority": 3
+        },
+        {
+          "host": "cran.r-project.org",
+          "priority": 2,
+          "note": "R packages"
+        },
+        {
+          "host": "cloud.r-project.org",
+          "priority": 3
+        },
+        {
+          "host": "bioconductor.org",
+          "priority": 3
+        },
+        {
+          "host": "ctan.org",
+          "priority": 3,
+          "note": "LaTeX packages"
+        },
+        {
+          "host": "mirror.ctan.org",
+          "priority": 3
+        },
+        {
+          "host": "download.pytorch.org",
+          "priority": 2,
+          "note": "PyTorch wheels"
+        },
+        {
+          "host": "developer.download.nvidia.com",
+          "priority": 3,
+          "note": "CUDA toolkit downloads"
+        },
+        {
+          "host": "cdn.jsdelivr.net",
+          "priority": 2
+        },
+        {
+          "host": "cdnjs.cloudflare.com",
+          "priority": 2
+        },
+        {
+          "host": "unpkg.com",
+          "priority": 3
+        },
+        {
+          "host": "esm.sh",
+          "priority": 3
+        },
+        {
+          "host": "fonts.googleapis.com",
+          "priority": 3
+        },
+        {
+          "host": "fonts.gstatic.com",
+          "priority": 3
+        },
+        {
+          "host": "ajax.googleapis.com",
+          "priority": 3
+        },
+        {
+          "host": "storage.googleapis.com",
+          "priority": 2,
+          "note": "a great many downloads route through here"
+        },
+        {
+          "host": "archive.ubuntu.com",
+          "priority": 3,
+          "note": "apt mirrors"
+        },
+        {
+          "host": "in.archive.ubuntu.com",
+          "priority": 3,
+          "note": "India apt mirror"
+        },
+        {
+          "host": "security.ubuntu.com",
+          "priority": 3
+        },
+        {
+          "host": "deb.debian.org",
+          "priority": 3
+        },
+        {
+          "host": "mirrors.kernel.org",
+          "priority": 3
+        },
+        {
+          "host": "download.fedoraproject.org",
+          "priority": 3
+        },
+        {
+          "host": "packages.microsoft.com",
+          "priority": 3
+        },
+        {
+          "host": "apt.llvm.org",
+          "priority": 3
+        },
+        {
+          "host": "releases.ubuntu.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "sci",
+      "name": "Scientific Computing & Data",
+      "hosts": [
+        {
+          "host": "python.org",
+          "priority": 2
+        },
+        {
+          "host": "docs.python.org",
+          "priority": 2
+        },
+        {
+          "host": "pytorch.org",
+          "priority": 2
+        },
+        {
+          "host": "tensorflow.org",
+          "priority": 2
+        },
+        {
+          "host": "jupyter.org",
+          "priority": 2
+        },
+        {
+          "host": "anaconda.com",
+          "priority": 2
+        },
+        {
+          "host": "numpy.org",
+          "priority": 3
+        },
+        {
+          "host": "scipy.org",
+          "priority": 3
+        },
+        {
+          "host": "pandas.pydata.org",
+          "priority": 3
+        },
+        {
+          "host": "matplotlib.org",
+          "priority": 3
+        },
+        {
+          "host": "scikit-learn.org",
+          "priority": 3
+        },
+        {
+          "host": "keras.io",
+          "priority": 3
+        },
+        {
+          "host": "nbviewer.org",
+          "priority": 3
+        },
+        {
+          "host": "mybinder.org",
+          "priority": 3
+        },
+        {
+          "host": "r-project.org",
+          "priority": 3
+        },
+        {
+          "host": "posit.co",
+          "priority": 3
+        },
+        {
+          "host": "julialang.org",
+          "priority": 3
+        },
+        {
+          "host": "octave.org",
+          "priority": 3
+        },
+        {
+          "host": "sagemath.org",
+          "priority": 3
+        },
+        {
+          "host": "wolfram.com",
+          "priority": 3
+        },
+        {
+          "host": "zenodo.org",
+          "priority": 3
+        },
+        {
+          "host": "figshare.com",
+          "priority": 3
+        },
+        {
+          "host": "datadryad.org",
+          "priority": 3
+        },
+        {
+          "host": "osf.io",
+          "priority": 3
+        },
+        {
+          "host": "data.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "ourworldindata.org",
+          "priority": 3
+        },
+        {
+          "host": "worldbank.org",
+          "priority": 3
+        },
+        {
+          "host": "statista.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "Engineering & Simulation Tools",
+      "hosts": [
+        {
+          "host": "mathworks.com",
+          "priority": 2,
+          "note": "MATLAB"
+        },
+        {
+          "host": "in.mathworks.com",
+          "priority": 2
+        },
+        {
+          "host": "ansys.com",
+          "priority": 2
+        },
+        {
+          "host": "autodesk.com",
+          "priority": 2
+        },
+        {
+          "host": "arduino.cc",
+          "priority": 2
+        },
+        {
+          "host": "raspberrypi.com",
+          "priority": 2
+        },
+        {
+          "host": "isro.gov.in",
+          "priority": 2
+        },
+        {
+          "host": "customer.ansys.com",
+          "priority": 3
+        },
+        {
+          "host": "comsol.com",
+          "priority": 3
+        },
+        {
+          "host": "autodesk.in",
+          "priority": 3
+        },
+        {
+          "host": "solidworks.com",
+          "priority": 3
+        },
+        {
+          "host": "ptc.com",
+          "priority": 3
+        },
+        {
+          "host": "siemens.com",
+          "priority": 3
+        },
+        {
+          "host": "plm.sw.siemens.com",
+          "priority": 3
+        },
+        {
+          "host": "openfoam.com",
+          "priority": 3
+        },
+        {
+          "host": "openfoam.org",
+          "priority": 3
+        },
+        {
+          "host": "cfd-online.com",
+          "priority": 3
+        },
+        {
+          "host": "su2code.github.io",
+          "priority": 3
+        },
+        {
+          "host": "cantera.org",
+          "priority": 3
+        },
+        {
+          "host": "paraview.org",
+          "priority": 3
+        },
+        {
+          "host": "gmsh.info",
+          "priority": 3
+        },
+        {
+          "host": "salome-platform.org",
+          "priority": 3
+        },
+        {
+          "host": "freecad.org",
+          "priority": 3
+        },
+        {
+          "host": "kicad.org",
+          "priority": 3
+        },
+        {
+          "host": "analog.com",
+          "priority": 3
+        },
+        {
+          "host": "ti.com",
+          "priority": 3,
+          "note": "Texas Instruments"
+        },
+        {
+          "host": "espressif.com",
+          "priority": 3
+        },
+        {
+          "host": "adafruit.com",
+          "priority": 3
+        },
+        {
+          "host": "sparkfun.com",
+          "priority": 3
+        },
+        {
+          "host": "digikey.in",
+          "priority": 3
+        },
+        {
+          "host": "mouser.in",
+          "priority": 3
+        },
+        {
+          "host": "robu.in",
+          "priority": 3
+        },
+        {
+          "host": "tinkercad.com",
+          "priority": 3
+        },
+        {
+          "host": "wokwi.com",
+          "priority": 3
+        },
+        {
+          "host": "falstad.com",
+          "priority": 3
+        },
+        {
+          "host": "nasa.gov",
+          "priority": 3
+        },
+        {
+          "host": "ntrs.nasa.gov",
+          "priority": 3,
+          "note": "NASA technical reports"
+        },
+        {
+          "host": "esa.int",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "name": "Learning & Courses",
+      "hosts": [
+        {
+          "host": "nptel.ac.in",
+          "priority": 1,
+          "note": "core for Indian engineering coursework"
+        },
+        {
+          "host": "onlinecourses.nptel.ac.in",
+          "priority": 1
+        },
+        {
+          "host": "swayam.gov.in",
+          "priority": 1
+        },
+        {
+          "host": "wikipedia.org",
+          "priority": 1
+        },
+        {
+          "host": "en.wikipedia.org",
+          "priority": 1
+        },
+        {
+          "host": "coursera.org",
+          "priority": 2
+        },
+        {
+          "host": "edx.org",
+          "priority": 2
+        },
+        {
+          "host": "udemy.com",
+          "priority": 2
+        },
+        {
+          "host": "khanacademy.org",
+          "priority": 2
+        },
+        {
+          "host": "freecodecamp.org",
+          "priority": 2
+        },
+        {
+          "host": "ocw.mit.edu",
+          "priority": 2,
+          "note": "MIT OpenCourseWare"
+        },
+        {
+          "host": "wolframalpha.com",
+          "priority": 2
+        },
+        {
+          "host": "wikimedia.org",
+          "priority": 2
+        },
+        {
+          "host": "upload.wikimedia.org",
+          "priority": 2,
+          "note": "Wikipedia images"
+        },
+        {
+          "host": "udacity.com",
+          "priority": 3
+        },
+        {
+          "host": "brilliant.org",
+          "priority": 3
+        },
+        {
+          "host": "pluralsight.com",
+          "priority": 3
+        },
+        {
+          "host": "datacamp.com",
+          "priority": 3
+        },
+        {
+          "host": "theodinproject.com",
+          "priority": 3
+        },
+        {
+          "host": "cs50.harvard.edu",
+          "priority": 3
+        },
+        {
+          "host": "classcentral.com",
+          "priority": 3
+        },
+        {
+          "host": "skillshare.com",
+          "priority": 3
+        },
+        {
+          "host": "w3schools.com",
+          "priority": 3
+        },
+        {
+          "host": "nptelvideos.com",
+          "priority": 3
+        },
+        {
+          "host": "desmos.com",
+          "priority": 3
+        },
+        {
+          "host": "geogebra.org",
+          "priority": 3
+        },
+        {
+          "host": "symbolab.com",
+          "priority": 3
+        },
+        {
+          "host": "mathway.com",
+          "priority": 3
+        },
+        {
+          "host": "integral-calculator.com",
+          "priority": 3
+        },
+        {
+          "host": "chegg.com",
+          "priority": 3
+        },
+        {
+          "host": "coursehero.com",
+          "priority": 3
+        },
+        {
+          "host": "scribd.com",
+          "priority": 3
+        },
+        {
+          "host": "slideshare.net",
+          "priority": 3
+        },
+        {
+          "host": "studocu.com",
+          "priority": 3
+        },
+        {
+          "host": "quizlet.com",
+          "priority": 3
+        },
+        {
+          "host": "ankiweb.net",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "academic",
+      "name": "Academic & Papers",
+      "hosts": [
+        {
+          "host": "scholar.google.com",
+          "priority": 1
+        },
+        {
+          "host": "arxiv.org",
+          "priority": 1
+        },
+        {
+          "host": "sciencedirect.com",
+          "priority": 1,
+          "note": "campus subscription access"
+        },
+        {
+          "host": "ieeexplore.ieee.org",
+          "priority": 1
+        },
+        {
+          "host": "doi.org",
+          "priority": 2
+        },
+        {
+          "host": "link.springer.com",
+          "priority": 2
+        },
+        {
+          "host": "nature.com",
+          "priority": 2
+        },
+        {
+          "host": "science.org",
+          "priority": 2
+        },
+        {
+          "host": "dl.acm.org",
+          "priority": 2
+        },
+        {
+          "host": "researchgate.net",
+          "priority": 2
+        },
+        {
+          "host": "aiaa.org",
+          "priority": 2
+        },
+        {
+          "host": "shodhganga.inflibnet.ac.in",
+          "priority": 2,
+          "note": "Indian thesis repository"
+        },
+        {
+          "host": "inflibnet.ac.in",
+          "priority": 2
+        },
+        {
+          "host": "ndl.iitkgp.ac.in",
+          "priority": 2,
+          "note": "National Digital Library"
+        },
+        {
+          "host": "export.arxiv.org",
+          "priority": 3
+        },
+        {
+          "host": "biorxiv.org",
+          "priority": 3
+        },
+        {
+          "host": "ssrn.com",
+          "priority": 3
+        },
+        {
+          "host": "arc.aiaa.org",
+          "priority": 3
+        },
+        {
+          "host": "asme.org",
+          "priority": 3
+        },
+        {
+          "host": "asmedigitalcollection.asme.org",
+          "priority": 3
+        },
+        {
+          "host": "pubs.aip.org",
+          "priority": 3
+        },
+        {
+          "host": "iopscience.iop.org",
+          "priority": 3
+        },
+        {
+          "host": "journals.aps.org",
+          "priority": 3
+        },
+        {
+          "host": "pubmed.ncbi.nlm.nih.gov",
+          "priority": 3
+        },
+        {
+          "host": "ncbi.nlm.nih.gov",
+          "priority": 3
+        },
+        {
+          "host": "academia.edu",
+          "priority": 3
+        },
+        {
+          "host": "jstor.org",
+          "priority": 3
+        },
+        {
+          "host": "mdpi.com",
+          "priority": 3
+        },
+        {
+          "host": "frontiersin.org",
+          "priority": 3
+        },
+        {
+          "host": "tandfonline.com",
+          "priority": 3
+        },
+        {
+          "host": "onlinelibrary.wiley.com",
+          "priority": 3
+        },
+        {
+          "host": "cambridge.org",
+          "priority": 3
+        },
+        {
+          "host": "academic.oup.com",
+          "priority": 3
+        },
+        {
+          "host": "zotero.org",
+          "priority": 3
+        },
+        {
+          "host": "mendeley.com",
+          "priority": 3
+        },
+        {
+          "host": "orcid.org",
+          "priority": 3
+        },
+        {
+          "host": "scopus.com",
+          "priority": 3
+        },
+        {
+          "host": "webofscience.com",
+          "priority": 3
+        },
+        {
+          "host": "openalex.org",
+          "priority": 3
+        },
+        {
+          "host": "core.ac.uk",
+          "priority": 3
+        },
+        {
+          "host": "base-search.net",
+          "priority": 3
+        },
+        {
+          "host": "egyankosh.ac.in",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "campus",
+      "name": "Campus & Institutional",
+      "hosts": [
+        {
+          "host": "nitjsr.ac.in",
+          "priority": 1,
+          "note": "institute site"
+        },
+        {
+          "host": "www.nitjsr.ac.in",
+          "priority": 1
+        },
+        {
+          "host": "erp.nitjsr.ac.in",
+          "priority": 1,
+          "note": "ERP / academic portal"
+        },
+        {
+          "host": "mail.google.com",
+          "priority": 1,
+          "note": "institute Gmail"
+        },
+        {
+          "host": "accounts.google.com",
+          "priority": 1,
+          "note": "SSO sign-in path"
+        },
+        {
+          "host": "library.nitjsr.ac.in",
+          "priority": 2
+        },
+        {
+          "host": "gate.iitm.ac.in",
+          "priority": 2,
+          "note": "GATE portal — organising IIT changes yearly"
+        },
+        {
+          "host": "digilocker.gov.in",
+          "priority": 2
+        },
+        {
+          "host": "nta.ac.in",
+          "priority": 2
+        },
+        {
+          "host": "outlook.office.com",
+          "priority": 2
+        },
+        {
+          "host": "login.microsoftonline.com",
+          "priority": 2,
+          "note": "Microsoft SSO"
+        },
+        {
+          "host": "office.com",
+          "priority": 2
+        },
+        {
+          "host": "webmail.nitjsr.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "iitb.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "iitm.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "iitk.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "iitd.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "iitkgp.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "nitt.edu",
+          "priority": 3
+        },
+        {
+          "host": "nitrkl.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "mnnit.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "scholarships.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "aicte-india.org",
+          "priority": 3
+        },
+        {
+          "host": "ugc.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "education.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "samarth.ac.in",
+          "priority": 3
+        },
+        {
+          "host": "abc.gov.in",
+          "priority": 3,
+          "note": "Academic Bank of Credits"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & Productivity",
+      "hosts": [
+        {
+          "host": "drive.google.com",
+          "priority": 1
+        },
+        {
+          "host": "docs.google.com",
+          "priority": 1
+        },
+        {
+          "host": "meet.google.com",
+          "priority": 1
+        },
+        {
+          "host": "sheets.google.com",
+          "priority": 2
+        },
+        {
+          "host": "slides.google.com",
+          "priority": 2
+        },
+        {
+          "host": "calendar.google.com",
+          "priority": 2
+        },
+        {
+          "host": "onedrive.live.com",
+          "priority": 2
+        },
+        {
+          "host": "dropbox.com",
+          "priority": 2
+        },
+        {
+          "host": "notion.so",
+          "priority": 2
+        },
+        {
+          "host": "figma.com",
+          "priority": 2
+        },
+        {
+          "host": "canva.com",
+          "priority": 2
+        },
+        {
+          "host": "zoom.us",
+          "priority": 2
+        },
+        {
+          "host": "teams.microsoft.com",
+          "priority": 2
+        },
+        {
+          "host": "keep.google.com",
+          "priority": 3
+        },
+        {
+          "host": "photos.google.com",
+          "priority": 3
+        },
+        {
+          "host": "sharepoint.com",
+          "priority": 3
+        },
+        {
+          "host": "box.com",
+          "priority": 3
+        },
+        {
+          "host": "notion.site",
+          "priority": 3
+        },
+        {
+          "host": "obsidian.md",
+          "priority": 3
+        },
+        {
+          "host": "evernote.com",
+          "priority": 3
+        },
+        {
+          "host": "miro.com",
+          "priority": 3
+        },
+        {
+          "host": "webex.com",
+          "priority": 3
+        },
+        {
+          "host": "mega.nz",
+          "priority": 3
+        },
+        {
+          "host": "we.tl",
+          "priority": 3,
+          "note": "WeTransfer"
+        },
+        {
+          "host": "wetransfer.com",
+          "priority": 3
+        },
+        {
+          "host": "pcloud.com",
+          "priority": 3
+        },
+        {
+          "host": "icloud.com",
+          "priority": 3
+        },
+        {
+          "host": "trello.com",
+          "priority": 3
+        },
+        {
+          "host": "asana.com",
+          "priority": 3
+        },
+        {
+          "host": "clickup.com",
+          "priority": 3
+        },
+        {
+          "host": "airtable.com",
+          "priority": 3
+        },
+        {
+          "host": "todoist.com",
+          "priority": 3
+        },
+        {
+          "host": "calendly.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "cloudprov",
+      "name": "Cloud Platforms & Consoles",
+      "hosts": [
+        {
+          "host": "cloudflare.com",
+          "priority": 2
+        },
+        {
+          "host": "aws.amazon.com",
+          "priority": 2
+        },
+        {
+          "host": "console.aws.amazon.com",
+          "priority": 2
+        },
+        {
+          "host": "cloud.google.com",
+          "priority": 2
+        },
+        {
+          "host": "console.cloud.google.com",
+          "priority": 2
+        },
+        {
+          "host": "portal.azure.com",
+          "priority": 2
+        },
+        {
+          "host": "s3.amazonaws.com",
+          "priority": 2
+        },
+        {
+          "host": "azure.microsoft.com",
+          "priority": 3
+        },
+        {
+          "host": "dash.cloudflare.com",
+          "priority": 3
+        },
+        {
+          "host": "digitalocean.com",
+          "priority": 3
+        },
+        {
+          "host": "linode.com",
+          "priority": 3
+        },
+        {
+          "host": "vultr.com",
+          "priority": 3
+        },
+        {
+          "host": "hetzner.com",
+          "priority": 3
+        },
+        {
+          "host": "contabo.com",
+          "priority": 3
+        },
+        {
+          "host": "oracle.com",
+          "priority": 3
+        },
+        {
+          "host": "modal.com",
+          "priority": 3
+        },
+        {
+          "host": "runpod.io",
+          "priority": 3
+        },
+        {
+          "host": "lambdalabs.com",
+          "priority": 3
+        },
+        {
+          "host": "paperspace.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Messaging & Social",
+      "hosts": [
+        {
+          "host": "web.whatsapp.com",
+          "priority": 1
+        },
+        {
+          "host": "discord.com",
+          "priority": 1
+        },
+        {
+          "host": "reddit.com",
+          "priority": 1
+        },
+        {
+          "host": "web.telegram.org",
+          "priority": 1
+        },
+        {
+          "host": "x.com",
+          "priority": 1
+        },
+        {
+          "host": "instagram.com",
+          "priority": 1
+        },
+        {
+          "host": "linkedin.com",
+          "priority": 1
+        },
+        {
+          "host": "whatsapp.com",
+          "priority": 2
+        },
+        {
+          "host": "gateway.discord.gg",
+          "priority": 2,
+          "note": "voice and gateway socket host"
+        },
+        {
+          "host": "cdn.discordapp.com",
+          "priority": 2
+        },
+        {
+          "host": "telegram.org",
+          "priority": 2
+        },
+        {
+          "host": "twitter.com",
+          "priority": 2
+        },
+        {
+          "host": "facebook.com",
+          "priority": 2
+        },
+        {
+          "host": "slack.com",
+          "priority": 2
+        },
+        {
+          "host": "old.reddit.com",
+          "priority": 3
+        },
+        {
+          "host": "redd.it",
+          "priority": 3
+        },
+        {
+          "host": "t.me",
+          "priority": 3
+        },
+        {
+          "host": "messenger.com",
+          "priority": 3
+        },
+        {
+          "host": "cdninstagram.com",
+          "priority": 3
+        },
+        {
+          "host": "snapchat.com",
+          "priority": 3
+        },
+        {
+          "host": "quora.com",
+          "priority": 3
+        },
+        {
+          "host": "pinterest.com",
+          "priority": 3
+        },
+        {
+          "host": "tumblr.com",
+          "priority": 3
+        },
+        {
+          "host": "mastodon.social",
+          "priority": 3
+        },
+        {
+          "host": "bsky.app",
+          "priority": 3
+        },
+        {
+          "host": "threads.net",
+          "priority": 3
+        },
+        {
+          "host": "signal.org",
+          "priority": 3
+        },
+        {
+          "host": "matrix.org",
+          "priority": 3
+        },
+        {
+          "host": "element.io",
+          "priority": 3
+        },
+        {
+          "host": "skype.com",
+          "priority": 3
+        },
+        {
+          "host": "meet.jit.si",
+          "priority": 3
+        },
+        {
+          "host": "tiktok.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Streaming & Media",
+      "hosts": [
+        {
+          "host": "youtube.com",
+          "priority": 1
+        },
+        {
+          "host": "www.youtube.com",
+          "priority": 1
+        },
+        {
+          "host": "open.spotify.com",
+          "priority": 1
+        },
+        {
+          "host": "youtu.be",
+          "priority": 2
+        },
+        {
+          "host": "googlevideo.com",
+          "priority": 2,
+          "note": "the host YouTube video data comes from"
+        },
+        {
+          "host": "music.youtube.com",
+          "priority": 2
+        },
+        {
+          "host": "spotify.com",
+          "priority": 2
+        },
+        {
+          "host": "netflix.com",
+          "priority": 2
+        },
+        {
+          "host": "twitch.tv",
+          "priority": 2
+        },
+        {
+          "host": "archive.org",
+          "priority": 2,
+          "note": "Internet Archive"
+        },
+        {
+          "host": "i.ytimg.com",
+          "priority": 3
+        },
+        {
+          "host": "yt3.ggpht.com",
+          "priority": 3
+        },
+        {
+          "host": "scdn.co",
+          "priority": 3,
+          "note": "Spotify CDN"
+        },
+        {
+          "host": "soundcloud.com",
+          "priority": 3
+        },
+        {
+          "host": "jiosaavn.com",
+          "priority": 3
+        },
+        {
+          "host": "gaana.com",
+          "priority": 3
+        },
+        {
+          "host": "wynk.in",
+          "priority": 3
+        },
+        {
+          "host": "music.apple.com",
+          "priority": 3
+        },
+        {
+          "host": "primevideo.com",
+          "priority": 3
+        },
+        {
+          "host": "hotstar.com",
+          "priority": 3
+        },
+        {
+          "host": "jiocinema.com",
+          "priority": 3
+        },
+        {
+          "host": "sonyliv.com",
+          "priority": 3
+        },
+        {
+          "host": "zee5.com",
+          "priority": 3
+        },
+        {
+          "host": "mxplayer.in",
+          "priority": 3
+        },
+        {
+          "host": "vimeo.com",
+          "priority": 3
+        },
+        {
+          "host": "dailymotion.com",
+          "priority": 3
+        },
+        {
+          "host": "podcasts.apple.com",
+          "priority": 3
+        },
+        {
+          "host": "audible.in",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "hosts": [
+        {
+          "host": "store.steampowered.com",
+          "priority": 1
+        },
+        {
+          "host": "chess.com",
+          "priority": 1
+        },
+        {
+          "host": "lichess.org",
+          "priority": 1
+        },
+        {
+          "host": "steamcommunity.com",
+          "priority": 2
+        },
+        {
+          "host": "epicgames.com",
+          "priority": 2
+        },
+        {
+          "host": "cdn.akamai.steamstatic.com",
+          "priority": 3
+        },
+        {
+          "host": "store.epicgames.com",
+          "priority": 3
+        },
+        {
+          "host": "chess24.com",
+          "priority": 3
+        },
+        {
+          "host": "ea.com",
+          "priority": 3
+        },
+        {
+          "host": "ubisoft.com",
+          "priority": 3
+        },
+        {
+          "host": "playstation.com",
+          "priority": 3
+        },
+        {
+          "host": "xbox.com",
+          "priority": 3
+        },
+        {
+          "host": "nintendo.com",
+          "priority": 3
+        },
+        {
+          "host": "roblox.com",
+          "priority": 3
+        },
+        {
+          "host": "minecraft.net",
+          "priority": 3
+        },
+        {
+          "host": "valorant.com",
+          "priority": 3
+        },
+        {
+          "host": "leagueoflegends.com",
+          "priority": 3
+        },
+        {
+          "host": "riotgames.com",
+          "priority": 3
+        },
+        {
+          "host": "battle.net",
+          "priority": 3
+        },
+        {
+          "host": "gog.com",
+          "priority": 3
+        },
+        {
+          "host": "itch.io",
+          "priority": 3
+        },
+        {
+          "host": "krunker.io",
+          "priority": 3
+        },
+        {
+          "host": "skribbl.io",
+          "priority": 3
+        },
+        {
+          "host": "op.gg",
+          "priority": 3
+        },
+        {
+          "host": "tracker.gg",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "name": "Career & Placement",
+      "hosts": [
+        {
+          "host": "naukri.com",
+          "priority": 2
+        },
+        {
+          "host": "internshala.com",
+          "priority": 2
+        },
+        {
+          "host": "unstop.com",
+          "priority": 2
+        },
+        {
+          "host": "news.ycombinator.com",
+          "priority": 2,
+          "note": "Hacker News"
+        },
+        {
+          "host": "indeed.com",
+          "priority": 3
+        },
+        {
+          "host": "glassdoor.co.in",
+          "priority": 3
+        },
+        {
+          "host": "wellfound.com",
+          "priority": 3
+        },
+        {
+          "host": "devpost.com",
+          "priority": 3
+        },
+        {
+          "host": "mettl.com",
+          "priority": 3,
+          "note": "on-campus assessment platform"
+        },
+        {
+          "host": "hirepro.in",
+          "priority": 3
+        },
+        {
+          "host": "cocubes.com",
+          "priority": 3
+        },
+        {
+          "host": "cutshort.io",
+          "priority": 3
+        },
+        {
+          "host": "instahyre.com",
+          "priority": 3
+        },
+        {
+          "host": "ycombinator.com",
+          "priority": 3
+        },
+        {
+          "host": "levels.fyi",
+          "priority": 3
+        },
+        {
+          "host": "teamblind.com",
+          "priority": 3
+        },
+        {
+          "host": "resume.io",
+          "priority": 3
+        },
+        {
+          "host": "novoresume.com",
+          "priority": 3
+        },
+        {
+          "host": "careers.google.com",
+          "priority": 3
+        },
+        {
+          "host": "jobs.lever.co",
+          "priority": 3
+        },
+        {
+          "host": "boards.greenhouse.io",
+          "priority": 3
+        },
+        {
+          "host": "myworkdayjobs.com",
+          "priority": 3
+        },
+        {
+          "host": "smartrecruiters.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Banking & Payments",
+      "hosts": [
+        {
+          "host": "onlinesbi.sbi",
+          "priority": 2
+        },
+        {
+          "host": "sbi.co.in",
+          "priority": 2
+        },
+        {
+          "host": "hdfcbank.com",
+          "priority": 2
+        },
+        {
+          "host": "netbanking.hdfcbank.com",
+          "priority": 2
+        },
+        {
+          "host": "icicibank.com",
+          "priority": 2
+        },
+        {
+          "host": "paytm.com",
+          "priority": 2
+        },
+        {
+          "host": "phonepe.com",
+          "priority": 2
+        },
+        {
+          "host": "billdesk.com",
+          "priority": 3,
+          "note": "common fee-payment gateway"
+        },
+        {
+          "host": "axisbank.com",
+          "priority": 3
+        },
+        {
+          "host": "pnbindia.in",
+          "priority": 3
+        },
+        {
+          "host": "bankofbaroda.in",
+          "priority": 3
+        },
+        {
+          "host": "canarabank.com",
+          "priority": 3
+        },
+        {
+          "host": "unionbankofindia.co.in",
+          "priority": 3
+        },
+        {
+          "host": "kotak.com",
+          "priority": 3
+        },
+        {
+          "host": "razorpay.com",
+          "priority": 3
+        },
+        {
+          "host": "payu.in",
+          "priority": 3
+        },
+        {
+          "host": "ccavenue.com",
+          "priority": 3
+        },
+        {
+          "host": "npci.org.in",
+          "priority": 3
+        },
+        {
+          "host": "cred.club",
+          "priority": 3
+        },
+        {
+          "host": "groww.in",
+          "priority": 3
+        },
+        {
+          "host": "zerodha.com",
+          "priority": 3
+        },
+        {
+          "host": "kite.zerodha.com",
+          "priority": 3
+        },
+        {
+          "host": "upstox.com",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel & Transport",
+      "hosts": [
+        {
+          "host": "irctc.co.in",
+          "priority": 2,
+          "note": "train booking"
+        },
+        {
+          "host": "www.irctc.co.in",
+          "priority": 2
+        },
+        {
+          "host": "maps.google.com",
+          "priority": 2
+        },
+        {
+          "host": "indianrail.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "erail.in",
+          "priority": 3
+        },
+        {
+          "host": "redbus.in",
+          "priority": 3
+        },
+        {
+          "host": "abhibus.com",
+          "priority": 3
+        },
+        {
+          "host": "makemytrip.com",
+          "priority": 3
+        },
+        {
+          "host": "goibibo.com",
+          "priority": 3
+        },
+        {
+          "host": "ixigo.com",
+          "priority": 3
+        },
+        {
+          "host": "cleartrip.com",
+          "priority": 3
+        },
+        {
+          "host": "yatra.com",
+          "priority": 3
+        },
+        {
+          "host": "olacabs.com",
+          "priority": 3
+        },
+        {
+          "host": "uber.com",
+          "priority": 3
+        },
+        {
+          "host": "rapido.bike",
+          "priority": 3
+        },
+        {
+          "host": "airindia.com",
+          "priority": 3
+        },
+        {
+          "host": "goindigo.in",
+          "priority": 3
+        },
+        {
+          "host": "spicejet.com",
+          "priority": 3
+        },
+        {
+          "host": "openstreetmap.org",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "Shopping & Daily Life",
+      "hosts": [
+        {
+          "host": "amazon.in",
+          "priority": 2
+        },
+        {
+          "host": "flipkart.com",
+          "priority": 2
+        },
+        {
+          "host": "swiggy.com",
+          "priority": 2
+        },
+        {
+          "host": "zomato.com",
+          "priority": 2
+        },
+        {
+          "host": "myntra.com",
+          "priority": 3
+        },
+        {
+          "host": "ajio.com",
+          "priority": 3
+        },
+        {
+          "host": "meesho.com",
+          "priority": 3
+        },
+        {
+          "host": "snapdeal.com",
+          "priority": 3
+        },
+        {
+          "host": "blinkit.com",
+          "priority": 3
+        },
+        {
+          "host": "zeptonow.com",
+          "priority": 3
+        },
+        {
+          "host": "bigbasket.com",
+          "priority": 3
+        },
+        {
+          "host": "nykaa.com",
+          "priority": 3
+        },
+        {
+          "host": "croma.com",
+          "priority": 3
+        },
+        {
+          "host": "reliancedigital.in",
+          "priority": 3
+        },
+        {
+          "host": "olx.in",
+          "priority": 3
+        },
+        {
+          "host": "dominos.co.in",
+          "priority": 3
+        },
+        {
+          "host": "mcdelivery.co.in",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "name": "News & Reference",
+      "hosts": [
+        {
+          "host": "news.google.com",
+          "priority": 2
+        },
+        {
+          "host": "bbc.com",
+          "priority": 2
+        },
+        {
+          "host": "thehindu.com",
+          "priority": 2
+        },
+        {
+          "host": "indianexpress.com",
+          "priority": 2
+        },
+        {
+          "host": "timesofindia.indiatimes.com",
+          "priority": 2
+        },
+        {
+          "host": "reuters.com",
+          "priority": 3
+        },
+        {
+          "host": "apnews.com",
+          "priority": 3
+        },
+        {
+          "host": "ndtv.com",
+          "priority": 3
+        },
+        {
+          "host": "hindustantimes.com",
+          "priority": 3
+        },
+        {
+          "host": "economictimes.indiatimes.com",
+          "priority": 3
+        },
+        {
+          "host": "livemint.com",
+          "priority": 3
+        },
+        {
+          "host": "scroll.in",
+          "priority": 3
+        },
+        {
+          "host": "thewire.in",
+          "priority": 3
+        },
+        {
+          "host": "theprint.in",
+          "priority": 3
+        },
+        {
+          "host": "telegraphindia.com",
+          "priority": 3
+        },
+        {
+          "host": "prabhatkhabar.com",
+          "priority": 3,
+          "note": "Jharkhand regional daily"
+        },
+        {
+          "host": "dainikbhaskar.com",
+          "priority": 3
+        },
+        {
+          "host": "jagran.com",
+          "priority": 3
+        },
+        {
+          "host": "arstechnica.com",
+          "priority": 3
+        },
+        {
+          "host": "theverge.com",
+          "priority": 3
+        },
+        {
+          "host": "techcrunch.com",
+          "priority": 3
+        },
+        {
+          "host": "wired.com",
+          "priority": 3
+        },
+        {
+          "host": "nytimes.com",
+          "priority": 3
+        },
+        {
+          "host": "theguardian.com",
+          "priority": 3
+        },
+        {
+          "host": "medium.com",
+          "priority": 3
+        },
+        {
+          "host": "substack.com",
+          "priority": 3
+        },
+        {
+          "host": "dev.to",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "gov",
+      "name": "Government & Exams",
+      "hosts": [
+        {
+          "host": "india.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "nic.in",
+          "priority": 3
+        },
+        {
+          "host": "uidai.gov.in",
+          "priority": 3,
+          "note": "Aadhaar"
+        },
+        {
+          "host": "incometax.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "epfindia.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "passportindia.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "mygov.in",
+          "priority": 3
+        },
+        {
+          "host": "upsc.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "ssc.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "ibps.in",
+          "priority": 3
+        },
+        {
+          "host": "cbse.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "parivahan.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "indiapost.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "rbi.org.in",
+          "priority": 3
+        },
+        {
+          "host": "sebi.gov.in",
+          "priority": 3
+        },
+        {
+          "host": "jeemain.nta.nic.in",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Network & Security Tools",
+      "hosts": [
+        {
+          "host": "speedtest.net",
+          "priority": 2
+        },
+        {
+          "host": "fast.com",
+          "priority": 2
+        },
+        {
+          "host": "speed.cloudflare.com",
+          "priority": 2
+        },
+        {
+          "host": "ipinfo.io",
+          "priority": 2
+        },
+        {
+          "host": "ifconfig.me",
+          "priority": 3
+        },
+        {
+          "host": "icanhazip.com",
+          "priority": 3
+        },
+        {
+          "host": "whatismyipaddress.com",
+          "priority": 3
+        },
+        {
+          "host": "ssllabs.com",
+          "priority": 3
+        },
+        {
+          "host": "securityheaders.com",
+          "priority": 3
+        },
+        {
+          "host": "virustotal.com",
+          "priority": 3
+        },
+        {
+          "host": "shodan.io",
+          "priority": 3
+        },
+        {
+          "host": "censys.io",
+          "priority": 3
+        },
+        {
+          "host": "mxtoolbox.com",
+          "priority": 3
+        },
+        {
+          "host": "dnschecker.org",
+          "priority": 3
+        },
+        {
+          "host": "downdetector.in",
+          "priority": 3
+        },
+        {
+          "host": "isitdownrightnow.com",
+          "priority": 3
+        },
+        {
+          "host": "httpbin.org",
+          "priority": 3
+        },
+        {
+          "host": "postman.com",
+          "priority": 3
+        },
+        {
+          "host": "hoppscotch.io",
+          "priority": 3
+        },
+        {
+          "host": "webhook.site",
+          "priority": 3
+        },
+        {
+          "host": "owasp.org",
+          "priority": 3
+        },
+        {
+          "host": "cve.mitre.org",
+          "priority": 3
+        },
+        {
+          "host": "nvd.nist.gov",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "id": "dns",
+      "name": "DNS & Privacy",
+      "hosts": [
+        {
+          "host": "1.1.1.1",
+          "priority": 1,
+          "note": "Cloudflare resolver over HTTPS"
+        },
+        {
+          "host": "dns.google",
+          "priority": 1
+        },
+        {
+          "host": "8.8.8.8",
+          "priority": 2
+        },
+        {
+          "host": "cloudflare-dns.com",
+          "priority": 2
+        },
+        {
+          "host": "proton.me",
+          "priority": 2
+        },
+        {
+          "host": "mullvad.net",
+          "priority": 2
+        },
+        {
+          "host": "duckduckgo.com",
+          "priority": 2
+        },
+        {
+          "host": "one.one.one.one",
+          "priority": 3
+        },
+        {
+          "host": "dns.quad9.net",
+          "priority": 3
+        },
+        {
+          "host": "9.9.9.9",
+          "priority": 3
+        },
+        {
+          "host": "doh.opendns.com",
+          "priority": 3
+        },
+        {
+          "host": "adguard-dns.io",
+          "priority": 3
+        },
+        {
+          "host": "nextdns.io",
+          "priority": 3
+        },
+        {
+          "host": "mail.proton.me",
+          "priority": 3
+        },
+        {
+          "host": "tuta.com",
+          "priority": 3
+        },
+        {
+          "host": "startpage.com",
+          "priority": 3
+        },
+        {
+          "host": "search.brave.com",
+          "priority": 3
+        },
+        {
+          "host": "ecosia.org",
+          "priority": 3
+        },
+        {
+          "host": "haveibeenpwned.com",
+          "priority": 3
+        }
+      ]
+    }
+  ]
+}

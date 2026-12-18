@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIT JSR NetCheck — campus network reachability test</title>
+<meta name="description" content="Open-source, client-side tool to check which websites are reachable on NIT Jamshedpur campus Wi-Fi and LAN. Runs entirely in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>📡</text></svg>">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <h1>NIT JSR <span class="accent">NetCheck</span></h1>
+    <p class="tagline">Check which sites your current campus Wi-Fi or LAN can actually reach. Everything runs in your browser — no server, no logging, no data leaves this tab.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── Interception warning (hidden until triggered) ────────── -->
+  <div class="alert" id="portal-alert" hidden role="alert">
+    <strong>These results are not trustworthy.</strong>
+    A host that cannot exist resolved successfully, which means a captive portal, transparent
+    proxy or filtering appliance is answering every request on this network. Every
+    <code class="s-ok">OK</code> below may simply be that appliance replying. Sign in to the
+    portal, or disconnect and retry, before reading anything into this scan.
+  </div>
+
+  <div class="alert alert-warn" id="adblock-alert" hidden role="alert">
+    <strong>An adblocker or filtering extension is running.</strong>
+    Known tracker domains failed while ordinary sites succeeded, which is a local
+    extension cancelling requests — not your campus network. Pause uBlock Origin,
+    Brave Shields or AdGuard and scan again, or treat every
+    <code class="s-blocked">BLOCKED</code> on ad-adjacent domains as unproven.
+  </div>
+
+  <!-- ── Caveats ─────────────────────────────────────────────── -->
+  <section class="panel caveats" aria-labelledby="caveats-h">
+    <h2 id="caveats-h" class="panel-title">Before you scan</h2>
+    <ul class="caveat-list">
+      <li><strong>Turn off any VPN</strong> and <strong>Private DNS / DoH / DoT</strong>. Otherwise you are testing the tunnel, not the campus network.</li>
+      <li><strong>Pause adblockers</strong> (uBlock Origin, Brave Shields, AdGuard). They abort requests locally and produce false <code class="s-blocked">BLOCKED</code> results, especially on social and tracker-heavy domains.</li>
+      <li>Browser security intentionally hides <em>why</em> a request failed. This tool can tell you a host is unreachable, but <strong>not</strong> whether that is DNS filtering, an SNI/DPI reset, or a TLS interception certificate.</li>
+      <li>A result is a snapshot of <em>this device, on this network, right now</em>. Re-run it elsewhere before concluding anything campus-wide.</li>
+    </ul>
+  </section>
+
+  <!-- ── Controls ────────────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="controls-h">
+    <h2 id="controls-h" class="panel-title">Run a scan</h2>
+
+    <div class="control-grid">
+      <label class="field">
+        <span class="field-label">Scan depth</span>
+        <select id="depth">
+          <option value="1">Quick — priority hosts only</option>
+          <option value="2" selected>Standard — priority + common</option>
+          <option value="3">Full — every host in targets.json</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Timeout per host (ms)</span>
+        <input id="timeout" type="number" min="1000" max="20000" step="500" value="5000" inputmode="numeric">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Concurrency</span>
+        <input id="concurrency" type="number" min="1" max="16" step="1" value="7" inputmode="numeric">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Location label <span class="hint">(for the report)</span></span>
+        <input id="location" type="text" placeholder="e.g. Hostel I Wi-Fi, LHC LAN" autocomplete="off">
+      </label>
+    </div>
+
+    <fieldset class="cats" id="cats">
+      <legend class="field-label">Categories</legend>
+      <div class="cat-box" id="cat-box"><span class="muted">Loading targets.json…</span></div>
+      <div class="cat-actions">
+        <button type="button" class="link-btn" data-cats="all">Select all</button>
+        <button type="button" class="link-btn" data-cats="none">Select none</button>
+      </div>
+    </fieldset>
+
+    <div class="run-row">
+      <button id="scan" class="btn btn-primary" type="button">Run scan</button>
+      <button id="scan-all" class="btn" type="button" title="Select every category, set Full depth, and scan the entire list">Scan everything</button>
+      <button id="stop" class="btn" type="button" disabled>Stop</button>
+      <div class="progress" role="status" aria-live="polite">
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        <span class="progress-text mono" id="progress-text">idle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Custom domains ──────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="custom-h">
+    <h2 id="custom-h" class="panel-title">Check a single host</h2>
+    <p class="panel-sub">Type any domain and press Enter for an instant verdict. Doesn't disturb the scan results below.</p>
+    <div class="single-row">
+      <input id="single-host" class="mono" type="text" spellcheck="false"
+             placeholder="e.g. erp.nitjsr.ac.in" autocomplete="off">
+      <button id="check-one" class="btn btn-primary" type="button">Check</button>
+    </div>
+    <div class="single-out" id="single-out" aria-live="polite"></div>
+
+    <h2 class="panel-title" style="margin-top:22px">Test a batch of your own domains</h2>
+    <p class="panel-sub">Space-, comma- or newline-separated. Schemes and paths are stripped automatically.</p>
+    <textarea id="custom" rows="3" spellcheck="false" placeholder="https://example.com/some/path, scholar.google.com
+mirror.example.ac.in"></textarea>
+    <div class="run-row">
+      <button id="scan-custom" class="btn btn-primary" type="button">Scan these only</button>
+      <button id="append-custom" class="btn" type="button">Add to next full scan</button>
+    </div>
+  </section>
+
+  <!-- ── Results ─────────────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="results-h">
+    <div class="results-head">
+      <h2 id="results-h" class="panel-title">Results</h2>
+      <div class="stats mono" id="stats">
+        <span class="stat stat-blocked">BLOCKED <b id="n-blocked">0</b></span>
+        <span class="stat stat-timeout">TIMEOUT <b id="n-timeout">0</b></span>
+        <span class="stat stat-ok">OK <b id="n-ok">0</b></span>
+        <span class="stat stat-total">TOTAL <b id="n-total">0</b></span>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter results">
+      <button class="chip is-active" data-filter="all" type="button">All</button>
+      <button class="chip" data-filter="bad" type="button">Blocked / Timeout</button>
+      <button class="chip" data-filter="ok" type="button">Reachable</button>
+      <input id="search" class="chip-search mono" type="search" placeholder="filter by host…" autocomplete="off">
+    </div>
+
+    <div class="table-wrap">
+      <table class="results" id="table">
+        <thead>
+          <tr>
+            <th scope="col" class="th-status">Status</th>
+            <th scope="col">Host</th>
+            <th scope="col" class="th-cat">Category</th>
+            <th scope="col" class="th-ms">Latency</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr class="empty"><td colspan="4">No scan yet. Hit <strong>Run scan</strong> above.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="export-row">
+      <button id="copy-md" class="btn" type="button" disabled>Copy Markdown report</button>
+      <button id="dl-json" class="btn" type="button" disabled>Download JSON</button>
+      <span class="toast mono" id="toast" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- ── Compare ─────────────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="cmp-h">
+    <h2 id="cmp-h" class="panel-title">Compare against a reference scan</h2>
+    <p class="panel-sub">
+      This is the only way to prove the campus is the cause. Run a scan on mobile data
+      (hotspot), <strong>Download JSON</strong>, then run the same scan on campus Wi-Fi and load
+      that file here. A host that works on mobile but fails here is blocked by this network —
+      anything failing on both is the site's own problem, your adblocker, or geo-filtering.
+    </p>
+    <div class="run-row">
+      <label class="btn file-btn">
+        Load reference JSON
+        <input type="file" id="cmp-file" accept=".json,application/json" hidden>
+      </label>
+      <button id="cmp-clear" class="btn" type="button" disabled>Clear</button>
+      <span class="mono muted" id="cmp-name"></span>
+    </div>
+    <div id="cmp-out" class="cmp-out"></div>
+  </section>
+
+  <!-- ── How it works ────────────────────────────────────────── -->
+  <section class="panel" aria-labelledby="how-h">
+    <h2 id="how-h" class="panel-title">How a result is decided</h2>
+    <dl class="how">
+      <dt class="s-ok">OK</dt>
+      <dd>The browser completed a TLS connection and got a response. The content is opaque to this page — reachability only, not "the site works".</dd>
+      <dt class="s-timeout">TIMEOUT</dt>
+      <dd>No answer within the timeout. Typical of a silently dropped packet or a very slow path.</dd>
+      <dt class="s-blocked">BLOCKED</dt>
+      <dd>The request failed outright — DNS gave nothing, the connection was reset, or the certificate was not trusted. Also what an adblocker looks like from here.</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Passive diagnostic tool. It reports reachability and nothing else — it does not circumvent, tunnel, or work around any network policy.</p>
+    <p class="mono muted">
+      <a href="https://github.com/kae432721-coder/nitjsr-netcheck">source on GitHub</a> ·
+      MIT licensed ·
+      targets are community-maintained — send a PR to <code>targets.json</code>
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
