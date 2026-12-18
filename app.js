@@ -35,7 +35,13 @@
   // Timing is the only clue the browser leaves about *how* a probe failed.
   // Strictly a hint — never reported as fact.
   function mechanismHint(r) {
-    if (!r || r.status === "OK" || r.status === "PENDING") return "";
+    if (!r || r.status === "PENDING") return "";
+    if (r.status === "OK") {
+      return r.via === "image"
+        ? "Reachable, but only via an image request — the no-cors fetch was rejected. "
+        + "Typically bot protection in front of the site, not network filtering."
+        : "";
+    }
     if (r.status === "TIMEOUT") {
       return "No response before the timeout — silently dropped, or simply a very slow path.";
     }
@@ -120,6 +126,39 @@
 
      The browser deliberately refuses to tell us which of those it was.
   */
+  // Second-opinion probe, used ONLY to overturn a BLOCKED verdict.
+  //
+  // An <img> request carries Sec-Fetch-Dest: image, where a no-cors fetch() to
+  // "/" carries Sec-Fetch-Dest: empty. Bot-protection layers in front of sites
+  // like claude.ai and perplexity.ai reject the latter and allow the former, so
+  // fetch() alone reports plainly reachable hosts as BLOCKED.
+  //
+  // The signal is deliberately asymmetric: onload proves the host is reachable,
+  // but onerror proves nothing (a 404 on favicon.ico also fires onerror), so
+  // this can only ever turn BLOCKED into OK, never the reverse.
+  function probeImage(host, timeoutMs) {
+    return new Promise(function (resolve) {
+      var t0 = performance.now();
+      var img = new Image();
+      var settled = false;
+      function done(ok) {
+        if (settled) return;
+        settled = true;
+        img.onload = img.onerror = null;
+        img.src = "";
+        resolve({ ok: ok, ms: Math.round(performance.now() - t0) });
+      }
+      img.onload = function () { done(true); };
+      img.onerror = function () { done(false); };   // inconclusive, treated as "no"
+      // Capped well below the main timeout: a genuinely unreachable host fails
+      // this fast too (same DNS/TCP failure), so the cap only bites on silent
+      // drops — and those are TIMEOUT, which never reaches this path. Without a
+      // cap, a heavily filtered network would pay a full timeout twice per host.
+      setTimeout(function () { done(false); }, Math.min(timeoutMs, 2500));
+      img.src = "https://" + host + "/favicon.ico?_nc=" + Date.now();
+    });
+  }
+
   function probe(host, timeoutMs) {
     var ctrl = new AbortController();
     activeControllers.add(ctrl);
@@ -160,12 +199,14 @@
       if (stopRequested || next >= total) return Promise.resolve();
       var item = items[next++];
       return probe(item.host, timeoutMs).then(function (r) {
-        // A BLOCKED verdict fails fast, so one retry is cheap and kills most
-        // transient flake. TIMEOUT is not retried — it already cost a full wait.
+        // A BLOCKED verdict fails fast, so a second attempt is cheap. Retry with
+        // a *different method* rather than repeating the one that just failed:
+        // that catches transient flake and WAF-rejected fetches in one step.
+        // TIMEOUT is not retried — it already cost a full wait.
         if (r.status === "BLOCKED" && !stopRequested) {
-          return probe(item.host, timeoutMs).then(function (r2) {
-            r2.retried = true;
-            return r2;
+          return probeImage(item.host, timeoutMs).then(function (img) {
+            if (img.ok) return { status: "OK", ms: img.ms, via: "image" };
+            return { status: "BLOCKED", ms: r.ms, retried: true };
           });
         }
         return r;
@@ -173,6 +214,7 @@
         item.status = r.status;
         item.ms = r.ms;
         item.retried = !!r.retried;
+        item.via = r.via || "fetch";
         finished++;
         onDone(finished, total);
         return pump();
@@ -353,7 +395,8 @@
 
       var tdH = el("td", "td-host");
       tdH.appendChild(document.createTextNode(r.host));
-      if (r.note) tdH.appendChild(el("span", "td-note", r.note));
+      if (r.via === "image") tdH.appendChild(el("span", "td-note", "reachable via image probe — fetch was rejected"));
+      else if (r.note) tdH.appendChild(el("span", "td-note", r.note));
       tr.appendChild(tdH);
 
       tr.appendChild(el("td", "td-cat", r.category));
@@ -579,7 +622,8 @@
       interceptionDetected: intercepted,
       adblockerDetected: adblocked,
       results: sortResults(results).map(function (r) {
-        return { host: r.host, category: r.category, status: r.status, latencyMs: r.ms };
+        return { host: r.host, category: r.category, status: r.status,
+                 latencyMs: r.ms, method: r.via || "fetch" };
       })
     }, null, 2);
   }
@@ -645,7 +689,10 @@
     var timeoutMs = clampInt(ui.timeout.value, 1000, 20000, 5000);
     probe(host, timeoutMs).then(function (r) {
       if (r.status === "BLOCKED") {
-        return probe(host, timeoutMs).then(function (r2) { r2.retried = true; return r2; });
+        return probeImage(host, timeoutMs).then(function (img) {
+          return img.ok ? { status: "OK", ms: img.ms, via: "image" }
+                        : { status: "BLOCKED", ms: r.ms, retried: true };
+        });
       }
       return r;
     }).then(function (r) {
@@ -654,7 +701,9 @@
       out.appendChild(el("span", "badge badge-" + r.status, r.status));
       out.appendChild(el("span", "mono", host));
       out.appendChild(document.createTextNode(
-        "  ·  " + r.ms + " ms" + (r.retried ? "  ·  confirmed on retry" : "")));
+        "  ·  " + r.ms + " ms"
+        + (r.via === "image" ? "  ·  via image probe" : "")
+        + (r.retried ? "  ·  confirmed by two methods" : "")));
       var hint = mechanismHint(r);
       if (hint) out.appendChild(el("span", "hintline", hint));
       singleBusy = false;

@@ -90,7 +90,22 @@ Adding more target domains multiplies all four equally — the noise grows exact
 
 **2. The canaries.** A `.invalid` host that must fail (catches captive portals answering everything) and two tracker domains that must succeed on a clean line (catches your own adblocker). Both raise banners and both get stamped into the exports.
 
-**3. Retry.** Every `BLOCKED` is probed a second time before being reported. `TIMEOUT` is not retried — it already cost a full wait.
+**3. Two-method confirmation.** Every `BLOCKED` is re-probed with a *different method* before being reported — an `<img>` request instead of a `fetch()`. This matters more than it sounds:
+
+A cross-site `no-cors` `fetch()` to `/` carries `Sec-Fetch-Dest: empty`. Bot-protection layers in front of sites like `claude.ai` and `perplexity.ai` reject exactly that, while allowing an image request (`Sec-Fetch-Dest: image`). Measured on a completely unfiltered connection:
+
+| host | `fetch()` × 3 | `<img>` probe |
+|---|---|---|
+| `claude.ai` | FAIL, FAIL, FAIL | **loaded in 71 ms** |
+| `perplexity.ai` | FAIL, FAIL, FAIL | **loaded in 595 ms** |
+| `api.anthropic.com` | OK, OK, OK | error |
+| `chatgpt.com` | OK, OK, OK | error |
+
+`fetch()` alone would report the first two as blocked on *any* network. Neither method is sufficient alone, so a host counts as reachable if **either** succeeds.
+
+The signal is deliberately asymmetric: an image `onload` proves reachability, but `onerror` proves nothing (a missing `favicon.ico` also fires `onerror`). So the second opinion can only ever overturn `BLOCKED` into `OK` — never the reverse. `TIMEOUT` is not re-probed; it already cost a full wait.
+
+**A `BLOCKED` result therefore means two different request types both failed.** That is a much stronger claim than a single failed `fetch`.
 
 Beyond that, latency is used as a weak classifier: an instant failure suggests nothing was ever dialled (DNS-level or local), a failure after a few hundred milliseconds suggests a reset mid-handshake, and a full timeout suggests a silent drop. Hover a status badge to see the guess. It is a **hint, not evidence** — the browser does not expose the real cause, and the tool never claims otherwise.
 
