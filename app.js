@@ -86,6 +86,20 @@
     return s;
   }
 
+  // Supply-chain guard. targets.json is community-editable by PR, and every
+  // visitor's browser probes whatever it contains. A private-range host slipped
+  // into the list would make every student silently scan their own LAN from
+  // inside the network perimeter. Hosts from targets.json are filtered; hosts
+  // the user types themselves are not, because that is their own deliberate choice.
+  function isPrivateHost(h) {
+    if (h === "localhost" || h === "::1" || h === "[::1]") return true;
+    if (/^127\./.test(h) || /^10\./.test(h) || /^192\.168\./.test(h)) return true;
+    if (/^169\.254\./.test(h) || /^0\./.test(h)) return true;
+    if (/^172\.(1[6-9]|2[0-9]|3[01])\./.test(h)) return true;
+    if (/\.(local|internal|lan|home|corp|localdomain|intranet)$/.test(h)) return true;
+    return false;
+  }
+
   function parseHostList(text) {
     return String(text || "")
       .split(/[\s,;]+/)
@@ -266,6 +280,10 @@
         if (p > depth) return;
         var host = normalizeHost(entry.host);
         if (!host || seen[host]) return;
+        if (isPrivateHost(host)) {
+          if (window.console) console.warn("netcheck: refusing private/internal target from targets.json: " + host);
+          return;
+        }
         seen[host] = true;
         out.push({ host: host, category: cat.name, note: entry.note || "", status: "PENDING", ms: null });
       });
