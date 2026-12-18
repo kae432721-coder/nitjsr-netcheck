@@ -115,10 +115,11 @@ fetch("https://" + host + "/", {
   mode: "no-cors",
   cache: "no-store",
   credentials: "omit",
-  redirect: "manual",
   signal: controller.signal
 })
 ```
+
+> **Do not add `redirect: "manual"` to that call.** The Fetch spec requires redirect mode `"follow"` whenever `mode` is `"no-cors"`, and Chrome enforces it by rejecting with a synchronous `TypeError` before any network activity happens. The engine would read that as `BLOCKED` — for every host, on every network, permanently. The giveaway is a 0 ms failure: a real DNS lookup can never be that fast. It also cannot be caught by tests that stub `fetch`, because a stub does not enforce the spec.
 
 `mode: "no-cors"` returns an **opaque response** — the page cannot read the status code, headers, or body. That is fine: we only care whether the browser managed to complete a connection at all.
 

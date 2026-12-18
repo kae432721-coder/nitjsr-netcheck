@@ -112,11 +112,16 @@
     var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
     var t0 = performance.now();
 
+    // NOTE: do not add redirect:"manual" here. The Fetch spec forbids any
+    // redirect mode other than "follow" when mode is "no-cors", and Chrome
+    // enforces it by rejecting with a synchronous TypeError before any network
+    // activity — which this engine would misread as BLOCKED, for every host, on
+    // every network. Verified in-browser: with redirect:"manual" every probe
+    // fails in 0ms; without it, reachable hosts resolve opaque in 150-800ms.
     return fetch("https://" + host + "/", {
       mode: "no-cors",
       cache: "no-store",
       credentials: "omit",
-      redirect: "manual",
       signal: ctrl.signal
     }).then(function () {
       return { status: "OK", ms: Math.round(performance.now() - t0) };
